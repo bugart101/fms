@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", "Manrope", sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Login container */
+      .login-container {
+        background: #fff;
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 360px;
+        animation: fadeIn 0.6s ease;
+      }
+
+      /* Title */
+      .login-form h2 {
+        margin-bottom: 2rem;
+        text-align: center;
+        color: #222;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      /* Inputs */
+      .login-form input {
+        display: block;
+        width: 100%; /* fills container evenly */
+        box-sizing: border-box; /* includes padding/border in width */
+        padding: 0.85rem;
+        margin-bottom: 1.2rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .login-form input:focus {
+        border-color: #4a69bd;
+        box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.2);
+        outline: none;
+      }
+
+      /* Button */
+      .login-form button {
+        display: block;
+        width: 100%;
+        padding: 0.9rem;
+        background: linear-gradient(135deg, #4a69bd, #3b55a0);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+      }
+
+      .login-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(74, 105, 189, 0.3);
+      }
+
+      /* Animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <form class="login-form" action="login.php" method="POST">
+        <h2>Login</h2>
+        <input type="text" name="username" placeholder="Username" required />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+  </body>
+</html>

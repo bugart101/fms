@@ -1,0 +1,26 @@
+CREATE TABLE requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  requester VARCHAR(100),
+  title VARCHAR(255),
+  facility VARCHAR(100),
+  date_of_use DATE,
+  time_slot VARCHAR(50),
+  start_time TIME,
+  end_time TIME,
+  description TEXT,
+  status_adviser VARCHAR(20) DEFAULT 'pending',
+  status_principal VARCHAR(20) DEFAULT 'pending',
+  status_gso VARCHAR(20) DEFAULT 'pending',
+  status_vp VARCHAR(20) DEFAULT 'pending'
+);
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  fullname VARCHAR(100) NOT NULL,
+  education_level ENUM('basic', 'college') NOT NULL,
+  category VARCHAR(50),
+  subcategory VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
